@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mobile Legends: Bang Bang - Guía Interactiva Definitiva</title>
+  <meta name="description" content="Explora héroes, habilidades, mapas de batalla, ítems y roles en esta guía definitiva de Mobile Legends. Perfecta para novatos y veteranos.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Barra de Navegación -->
+  <header class="header-nav" id="navbar">
+    <div class="nav-container">
+      <a href="#" class="logo" id="nav-logo">
+        <span>Mobile</span>Legends<span class="logo-sub">.PRO</span>
+      </a>
+      
+      <ul class="nav-links" id="nav-menu">
+        <li><a href="#inicio" class="active" id="link-inicio">Inicio</a></li>
+        <li><a href="#roles" id="link-roles">Roles</a></li>
+        <li><a href="#heroes" id="link-heroes">Héroes</a></li>
+        <li><a href="#campo" id="link-campo">Campo de Batalla</a></li>
+        <li><a href="#items" id="link-items">Items</a></li>
+      </ul>
+
+      <div class="nav-search">
+        <input type="text" id="global-search" placeholder="Buscar héroes o items...">
+        <svg viewBox="0 0 24 24">
+          <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+        </svg>
+      </div>
+
+      <button class="mobile-toggle" id="menu-btn" aria-label="Abrir Menú">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Sección Hero / Landing -->
+  <section class="hero-banner" id="inicio">
+    <div class="hero-content">
+      <div class="hero-tagline">Portal Táctico de Estrategia</div>
+      <h1>Domina la Tierra del <span>Amanecer</span></h1>
+      <p class="hero-description">
+        Accede a la base de datos más avanzada y optimizada de Mobile Legends. Domina las habilidades de tus héroes favoritos, analiza las dinámicas del campo de batalla, optimiza tus builds de ítems y perfecciona tu rol para ganar cada partida clasificatoria.
+      </p>
+      <div class="hero-buttons">
+        <a href="#heroes" class="btn btn-primary">
+          Explorar Héroes
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+        </a>
+        <a href="#campo" class="btn btn-secondary">Mapa Táctico</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección Roles -->
+  <section class="section-wrapper" id="roles">
+    <div class="section-header">
+      <span class="section-subtitle">Estructura de Equipo</span>
+      <h2 class="section-title">Elige tu Rol</h2>
+    </div>
+    <div class="roles-grid" id="roles-container">
+      <!-- Generado dinámicamente con data.js -->
+    </div>
+  </section>
+
+  <!-- Sección Héroes -->
+  <section class="section-wrapper" id="heroes">
+    <div class="section-header">
+      <span class="section-subtitle">Personajes</span>
+      <h2 class="section-title">Base de Datos de Héroes</h2>
+    </div>
+
+    <!-- Filtros y Búsqueda -->
+    <div class="filters-container">
+      <div class="search-box-wrapper">
+        <input type="text" id="hero-search-input" placeholder="Buscar héroe por nombre o especialidad...">
+        <svg viewBox="0 0 24 24">
+          <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+        </svg>
+      </div>
+
+      <div class="filter-tabs" id="hero-filter-tabs">
+        <button class="filter-tab active" data-filter="all">Todos</button>
+        <button class="filter-tab" data-filter="Tank">Tanque</button>
+        <button class="filter-tab" data-filter="Assassin">Asesino</button>
+        <button class="filter-tab" data-filter="Fighter">Combatiente</button>
+        <button class="filter-tab" data-filter="Mage">Mago</button>
+        <button class="filter-tab" data-filter="Marksman">Tirador</button>
+        <button class="filter-tab" data-filter="Support">Soporte</button>
+      </div>
+    </div>
+
+    <!-- Grid de Héroes -->
+    <div class="heroes-grid" id="heroes-container">
+      <!-- Generado dinámicamente -->
+    </div>
+  </section>
+
+  <!-- Sección Campo de Batalla -->
+  <section class="section-wrapper" id="campo">
+    <div class="section-header">
+      <span class="section-subtitle">Mapa y Objetivos</span>
+      <h2 class="section-title">El Campo de Batalla</h2>
+    </div>
+
+    <div class="battlefield-layout">
+      <!-- Mapa SVG Interactivo -->
+      <div class="map-container">
+        <svg viewBox="0 0 500 500" class="svg-map" id="battlefield-svg">
+          <!-- Definición de filtros para el resplandor -->
+          <defs>
+            <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="8" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+            
+            <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+              <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#000" flood-opacity="0.5"/>
+            </filter>
+          </defs>
+
+          <!-- Fondo del Mapa y Jungla -->
+          <rect width="500" height="500" rx="15" fill="#060919" />
+          <rect x="10" y="10" width="480" height="480" rx="12" fill="#0b1129" stroke="rgba(0, 243, 255, 0.05)" stroke-width="2" />
+          
+          <!-- Cuadrícula decorativa táctica -->
+          <path d="M 0,50 L 500,50 M 0,100 L 500,100 M 0,150 L 500,150 M 0,200 L 500,200 M 0,250 L 500,250 M 0,300 L 500,300 M 0,350 L 500,350 M 0,400 L 500,400 M 0,450 L 500,450 M 50,0 L 50,500 M 100,0 L 100,500 M 150,0 L 150,500 M 200,0 L 200,500 M 250,0 L 250,500 M 300,0 L 300,500 M 350,0 L 350,500 M 400,0 L 400,500 M 450,0 L 450,500" stroke="rgba(0, 243, 255, 0.02)" stroke-width="1" />
+          
+          <!-- Dibujar Zonas de Muros de la Jungla (Obstáculos) -->
+          <!-- Top Left Jungle -->
+          <polygon points="90,190 120,170 140,195 110,215" fill="#161f42" stroke="rgba(0, 243, 255, 0.08)" stroke-width="1" />
+          <polygon points="120,110 160,110 150,140 110,130" fill="#161f42" stroke="rgba(0, 243, 255, 0.08)" stroke-width="1" />
+          <polygon points="190,130 220,160 200,180 170,150" fill="#161f42" stroke="rgba(0, 243, 255, 0.08)" stroke-width="1" />
+          <!-- Bottom Left Jungle -->
+          <polygon points="110,370 130,340 160,370 135,390" fill="#161f42" stroke="rgba(0, 243, 255, 0.08)" stroke-width="1" />
+          <polygon points="180,410 220,400 210,370 170,380" fill="#161f42" stroke="rgba(0, 243, 255, 0.08)" stroke-width="1" />
+          <polygon points="210,435 240,415 260,435 230,455" fill="#161f42" stroke="rgba(0, 243, 255, 0.08)" stroke-width="1" />
+          <!-- Top Right Jungle -->
+          <polygon points="290,85 320,65 340,85 310,105" fill="#161f42" stroke="rgba(0, 243, 255, 0.08)" stroke-width="1" />
+          <polygon points="280,130 320,120 310,90 270,100" fill="#161f42" stroke="rgba(0, 243, 255, 0.08)" stroke-width="1" />
+          <polygon points="330,130 370,120 390,145 365,160" fill="#161f42" stroke="rgba(0, 243, 255, 0.08)" stroke-width="1" />
+          <!-- Bottom Right Jungle -->
+          <polygon points="310,350 330,320 360,350 335,370" fill="#161f42" stroke="rgba(0, 243, 255, 0.08)" stroke-width="1" />
+          <polygon points="380,310 410,290 430,310 400,330" fill="#161f42" stroke="rgba(0, 243, 255, 0.08)" stroke-width="1" />
+          <polygon points="340,390 380,390 370,420 330,410" fill="#161f42" stroke="rgba(0, 243, 255, 0.08)" stroke-width="1" />
+
+          <!-- Arbustos del Río (Translúcidos Verdes) -->
+          <path d="M 130,240 Q 150,230 160,250 Q 140,265 130,240 Z" fill="#22c55e" opacity="0.25" />
+          <path d="M 230,170 Q 255,165 260,185 Q 240,195 230,170 Z" fill="#22c55e" opacity="0.25" />
+          <path d="M 240,330 Q 260,315 270,335 Q 250,350 240,330 Z" fill="#22c55e" opacity="0.25" />
+          <path d="M 340,260 Q 350,245 370,255 Q 360,275 340,260 Z" fill="#22c55e" opacity="0.25" />
+
+          <!-- El Río -->
+          <path d="M 45,45 L 455,455" class="map-river" />
+          
+          <!-- Líneas de Carriles (Lanes) -->
+          <!-- EXP Lane (Top-Left) -->
+          <path d="M 50,450 L 50,50 L 450,50" class="map-lane" stroke="rgba(255, 255, 255, 0.15)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+          <!-- Mid Lane -->
+          <path d="M 50,450 L 450,50" class="map-lane" stroke="rgba(255, 255, 255, 0.15)" stroke-width="8" stroke-linecap="round" />
+          <!-- Gold Lane (Bottom-Right) -->
+          <path d="M 50,450 L 450,450 L 450,50" class="map-lane" stroke="rgba(255, 255, 255, 0.15)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+
+          <!-- Bases Principales -->
+          <!-- Base Aliada (Nexo Azul) -->
+          <rect x="25" y="425" width="50" height="50" rx="6" fill="#0088ff" opacity="0.75" filter="url(#glow)" />
+          <circle cx="50" cy="450" r="10" fill="#fff" />
+          
+          <!-- Base Enemiga (Nexo Rojo) -->
+          <rect x="425" y="25" width="50" height="50" rx="6" fill="#ef4444" opacity="0.75" filter="url(#glow)" />
+          <circle cx="450" cy="50" r="10" fill="#fff" />
+
+          <!-- Representación de las 18 Torretas (Decorativas y referenciales) -->
+          <!-- Torretas Aliadas (Azules) -->
+          <circle cx="50" cy="350" r="6" fill="#0088ff" stroke="#fff" stroke-width="1.5" />
+          <circle cx="50" cy="250" r="6" fill="#0088ff" stroke="#fff" stroke-width="1.5" />
+          <circle cx="50" cy="150" r="6" fill="#0088ff" stroke="#fff" stroke-width="1.5" />
+          
+          <circle cx="180" cy="320" r="6" fill="#0088ff" stroke="#fff" stroke-width="1.5" />
+          <circle cx="130" cy="370" r="6" fill="#0088ff" stroke="#fff" stroke-width="1.5" />
+          <circle cx="90" cy="410" r="6" fill="#0088ff" stroke="#fff" stroke-width="1.5" />
+          
+          <circle cx="150" cy="450" r="6" fill="#0088ff" stroke="#fff" stroke-width="1.5" />
+          <circle cx="250" cy="450" r="6" fill="#0088ff" stroke="#fff" stroke-width="1.5" />
+          <circle cx="350" cy="450" r="6" fill="#0088ff" stroke="#fff" stroke-width="1.5" />
+
+          <!-- Torretas Enemigas (Rojas) -->
+          <circle cx="150" cy="50" r="6" fill="#ef4444" stroke="#fff" stroke-width="1.5" />
+          <circle cx="250" cy="50" r="6" fill="#ef4444" stroke="#fff" stroke-width="1.5" />
+          <circle cx="350" cy="50" r="6" fill="#ef4444" stroke="#fff" stroke-width="1.5" />
+          
+          <circle cx="320" cy="180" r="6" fill="#ef4444" stroke="#fff" stroke-width="1.5" />
+          <circle cx="370" cy="130" r="6" fill="#ef4444" stroke="#fff" stroke-width="1.5" />
+          <circle cx="410" cy="90" r="6" fill="#ef4444" stroke="#fff" stroke-width="1.5" />
+          
+          <circle cx="450" cy="350" r="6" fill="#ef4444" stroke="#fff" stroke-width="1.5" />
+          <circle cx="450" cy="250" r="6" fill="#ef4444" stroke="#fff" stroke-width="1.5" />
+          <circle cx="450" cy="150" r="6" fill="#ef4444" stroke="#fff" stroke-width="1.5" />
+
+          <!-- Puntos Interactivos del Mapa (Iconos de Roles) -->
+          
+          <!-- LÍNEA DE EXP (Badge interactivo arriba a la izquierda - Combatiente) -->
+          <g class="map-point point-exp-lane" data-target="exp_lane" filter="url(#shadow)">
+            <circle cx="120" cy="150" r="18" class="map-point-outer" />
+            <circle cx="120" cy="150" r="13" class="map-point-inner" />
+            <text x="120" y="150" text-anchor="middle" font-family="'Outfit', sans-serif" font-weight="bold" font-size="14" fill="#fff" dy="4.5">⚔️</text>
+          </g>
+
+          <!-- LORD (Foso arriba-izquierda en el río - Asesino/Jungla) -->
+          <g class="map-point point-lord" data-target="lord" filter="url(#shadow)">
+            <circle cx="180" cy="220" r="18" class="map-point-outer" />
+            <circle cx="180" cy="220" r="13" class="map-point-inner" />
+            <text x="180" y="220" text-anchor="middle" font-family="'Outfit', sans-serif" font-weight="bold" font-size="14" fill="#fff" dy="4.5">🗡️</text>
+          </g>
+
+          <!-- BUFF AZUL ALIADO - Asesino/Jungla -->
+          <g class="map-point point-blue-buff" data-target="blue_buff" filter="url(#shadow)">
+            <circle cx="160" cy="330" r="18" class="map-point-outer" />
+            <circle cx="160" cy="330" r="13" class="map-point-inner" />
+            <text x="160" y="330" text-anchor="middle" font-family="'Outfit', sans-serif" font-weight="bold" font-size="14" fill="#fff" dy="4.5">🗡️</text>
+          </g>
+
+          <!-- LITHOWANDERER (Caminante del río - Mago/Jungla) -->
+          <g class="map-point point-blue-buff" data-target="lithowanderer" filter="url(#shadow)">
+            <circle cx="270" cy="210" r="18" class="map-point-outer" />
+            <circle cx="270" cy="210" r="13" class="map-point-inner" />
+            <text x="270" y="210" text-anchor="middle" font-family="'Outfit', sans-serif" font-weight="bold" font-size="14" fill="#fff" dy="4.5">🔮</text>
+          </g>
+
+          <!-- MID LANE (Línea Media - Mago) -->
+          <g class="map-point point-exp-lane" data-target="mid_lane" filter="url(#shadow)">
+            <circle cx="230" cy="270" r="18" class="map-point-outer" />
+            <circle cx="230" cy="270" r="13" class="map-point-inner" />
+            <text x="230" y="270" text-anchor="middle" font-family="'Outfit', sans-serif" font-weight="bold" font-size="14" fill="#fff" dy="4.5">🔮</text>
+          </g>
+
+          <!-- ROAMING (Río medio - Soporte/Tanque) -->
+          <g class="map-point point-blue-buff" data-target="roaming" filter="url(#shadow)">
+            <circle cx="200" cy="280" r="18" class="map-point-outer" />
+            <circle cx="200" cy="280" r="13" class="map-point-inner" />
+            <text x="200" y="280" text-anchor="middle" font-family="'Outfit', sans-serif" font-weight="bold" font-size="14" fill="#fff" dy="4.5">💖</text>
+          </g>
+
+          <!-- BUFF ROJO ALIADO - Asesino/Jungla -->
+          <g class="map-point point-red-buff" data-target="red_buff" filter="url(#shadow)">
+            <circle cx="260" cy="390" r="18" class="map-point-outer" />
+            <circle cx="260" cy="390" r="13" class="map-point-inner" />
+            <text x="260" y="390" text-anchor="middle" font-family="'Outfit', sans-serif" font-weight="bold" font-size="14" fill="#fff" dy="4.5">🗡️</text>
+          </g>
+
+          <!-- LA TORTUGA (Foso abajo-derecha en el río - Asesino/Jungla) -->
+          <g class="map-point point-turtle" data-target="turtle" filter="url(#shadow)">
+            <circle cx="320" cy="280" r="18" class="map-point-outer" />
+            <circle cx="320" cy="280" r="13" class="map-point-inner" />
+            <text x="320" y="280" text-anchor="middle" font-family="'Outfit', sans-serif" font-weight="bold" font-size="14" fill="#fff" dy="4.5">🗡️</text>
+          </g>
+
+          <!-- CANGREJO DE ORO (Gold Crab - Tirador) -->
+          <g class="map-point point-gold-lane" data-target="gold_crab" filter="url(#shadow)">
+            <circle cx="420" cy="230" r="18" class="map-point-outer" />
+            <circle cx="420" cy="230" r="13" class="map-point-inner" />
+            <text x="420" y="230" text-anchor="middle" font-family="'Outfit', sans-serif" font-weight="bold" font-size="14" fill="#fff" dy="4.5">🏹</text>
+          </g>
+
+          <!-- LÍNEA DE ORO (Badge interactivo abajo a la derecha - Tirador) -->
+          <g class="map-point point-gold-lane" data-target="gold_lane" filter="url(#shadow)">
+            <circle cx="380" cy="350" r="18" class="map-point-outer" />
+            <circle cx="380" cy="350" r="13" class="map-point-inner" />
+            <text x="380" y="350" text-anchor="middle" font-family="'Outfit', sans-serif" font-weight="bold" font-size="14" fill="#fff" dy="4.5">🏹</text>
+          </g>
+
+          <!-- TORRETAS DEFENSIVAS (Clickable para explicar torretas - Tanque/Defensa) -->
+          <g class="map-point point-exp-lane" data-target="turrets_ally" filter="url(#shadow)">
+            <circle cx="90" cy="410" r="18" class="map-point-outer" />
+            <circle cx="90" cy="410" r="13" class="map-point-inner" />
+            <text x="90" y="410" text-anchor="middle" font-family="'Outfit', sans-serif" font-weight="bold" font-size="14" fill="#fff" dy="4.5">🛡️</text>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Panel de Información -->
+      <div class="battlefield-info-panel" id="map-info-panel">
+        <div class="info-panel-empty" id="map-info-placeholder">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+          </svg>
+          <h3>Análisis del Terreno</h3>
+          <p>Haz clic en cualquiera de los objetivos parpadeantes del mapa táctico de la izquierda para ver descripciones detalladas, tiempos de aparición y estrategias avanzadas de combate.</p>
+        </div>
+        <div class="info-content-active" id="map-info-content" style="display: none;">
+          <!-- Cargado dinámicamente -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección Items -->
+  <section class="section-wrapper" id="items">
+    <div class="section-header">
+      <span class="section-subtitle">Equipamiento</span>
+      <h2 class="section-title">Enciclopedia de Items</h2>
+    </div>
+
+    <div class="items-layout">
+      <div class="items-main-container">
+        <!-- Filtros Categorías Items -->
+        <div class="filter-tabs" id="item-filter-tabs">
+          <button class="filter-tab active" data-filter="all">Todos</button>
+          <button class="filter-tab" data-filter="Physical">Físico</button>
+          <button class="filter-tab" data-filter="Magic">Mágico</button>
+          <button class="filter-tab" data-filter="Defense">Defensa</button>
+        </div>
+        
+        <!-- Grid de Items -->
+        <div class="items-grid" id="items-container">
+          <!-- Generado dinámicamente -->
+        </div>
+      </div>
+
+      <!-- Panel de Detalle del Item -->
+      <div class="item-detail-panel" id="item-detail-panel">
+        <div class="info-panel-empty" id="item-info-placeholder">
+          <svg viewBox="0 0 24 24" style="width: 4rem; height: 4rem; fill: var(--text-muted); margin: 0 auto 1.5rem auto; display: block;">
+            <path d="M20 2H4c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-8 16H4v-2h8v2zm6-4H4v-2h14v2zm0-4H4V8h14v2z"/>
+          </svg>
+          <h3 style="text-align: center; margin-bottom: 0.5rem;">Forja de Equipamiento</h3>
+          <p style="text-align: center; color: var(--text-secondary); font-size: 0.9rem;">Haz clic en cualquier item de la enciclopedia para analizar sus estadísticas, pasivas exclusivas, héroes sugeridos y sinergias tácticas.</p>
+        </div>
+        <div class="item-detail-active" id="item-detail-content" style="display: none;">
+          <!-- Cargado dinámicamente -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal Detallado de Héroe -->
+  <div class="modal-overlay" id="hero-modal">
+    <div class="modal-container">
+      <button class="modal-close-btn" id="modal-close" aria-label="Cerrar Modal">&times;</button>
+      
+      <!-- Columna Izquierda Profile -->
+      <div class="modal-profile-column">
+        <div class="modal-hero-img-box">
+          <img src="" alt="" class="modal-hero-img" id="m-hero-img">
+        </div>
+        <h3 class="modal-hero-name" id="m-hero-name">Tigreal</h3>
+        <div class="modal-hero-subtitle" id="m-hero-role">Tank</div>
+
+        <!-- Estadísticas -->
+        <div class="modal-hero-stats-panel">
+          <div class="modal-stat-item">
+            <div class="modal-stat-header">
+              <span>Durabilidad</span>
+              <span id="m-stat-durability-val">9.5/10</span>
+            </div>
+            <div class="modal-stat-bar-outer">
+              <div class="modal-stat-bar-inner" id="m-stat-durability" style="background-color: #38bdf8;"></div>
+            </div>
+          </div>
+          <div class="modal-stat-item">
+            <div class="modal-stat-header">
+              <span>Ataque</span>
+              <span id="m-stat-offense-val">3.5/10</span>
+            </div>
+            <div class="modal-stat-bar-outer">
+              <div class="modal-stat-bar-inner" id="m-stat-offense" style="background-color: #ef4444;"></div>
+            </div>
+          </div>
+          <div class="modal-stat-item">
+            <div class="modal-stat-header">
+              <span>Efectos de Control</span>
+              <span id="m-stat-control-val">9.0/10</span>
+            </div>
+            <div class="modal-stat-bar-outer">
+              <div class="modal-stat-bar-inner" id="m-stat-control" style="background-color: #a855f7;"></div>
+            </div>
+          </div>
+          <div class="modal-stat-item">
+            <div class="modal-stat-header">
+              <span>Dificultad de Uso</span>
+              <span id="m-stat-difficulty-val">4.0/10</span>
+            </div>
+            <div class="modal-stat-bar-outer">
+              <div class="modal-stat-bar-inner" id="m-stat-difficulty" style="background-color: #eab308;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Columna Derecha Detalles -->
+      <div class="modal-details-column">
+        <!-- Pestañas del Modal -->
+        <nav class="modal-tabs">
+          <button class="modal-tab-btn active" data-tab="skills">Habilidades</button>
+          <button class="modal-tab-btn" data-tab="lore">Historia</button>
+          <button class="modal-tab-btn" data-tab="strategy">Estrategia y Builds</button>
+        </nav>
+
+        <!-- Contenido de Pestañas -->
+        <!-- Pestaña Habilidades -->
+        <div class="modal-tab-pane active" id="pane-skills">
+          <div class="skills-tab-layout">
+            <div class="skills-sidebar-selectors" id="skills-selector-container">
+              <!-- Generado dinámicamente en JS (Pasiva, S1, S2, Ult) -->
+            </div>
+            <div class="skill-detail-display">
+              <div class="skill-detail-header">
+                <div class="skill-detail-type" id="m-skill-type">Pasiva</div>
+                <div class="skill-detail-name" id="m-skill-name">Intrepidez</div>
+              </div>
+              <p class="skill-detail-desc" id="m-skill-desc">Descripción de la habilidad...</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pestaña Historia -->
+        <div class="modal-tab-pane" id="pane-lore">
+          <p class="lore-text" id="m-hero-lore">
+            Cargando historia...
+          </p>
+        </div>
+
+        <!-- Pestaña Estrategia y Builds -->
+        <div class="modal-tab-pane" id="pane-strategy">
+          <div class="strategy-pane-content">
+            <div>
+              <h4 class="build-title">Guía de Juego</h4>
+              <p class="strategy-para" id="m-hero-strategy">Cargando estrategia...</p>
+            </div>
+            <div class="build-card-wrapper">
+              <h4 class="build-title">Build Recomendada (Late Game)</h4>
+              <div class="build-items-list" id="m-hero-build-items">
+                <!-- Generado dinámicamente -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pie de Página -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-logo"><span>Mobile</span>Legends.PRO</div>
+      <p class="footer-text">
+        Este portal es una base de datos interactiva independiente de Mobile Legends: Bang Bang, optimizada y diseñada para ofrecer la mejor experiencia táctica a la comunidad de jugadores hispanohablantes.
+      </p>
+      <div class="footer-copyright">
+        &copy; 2026 MobileLegends.PRO. Todos los derechos reservados. Mobile Legends es propiedad registrada de Moonton Co., Ltd.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
